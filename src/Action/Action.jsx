@@ -129,8 +129,8 @@ const Action = ({ parallaxRef }) => {
   const current = isMalayalam ? profile.current.mal : profile.current.value;
 
   return (
-    <div className="flex flex-col items-center text-center w-screen gap-10 bg-black pb-20">
-      <div className="flex flex-col items-center justify-evenly gap-3">
+    <div className="flex flex-col items-center text-center w-screen bg-black pb-20">
+      <div className="flex flex-col items-center justify-evenly my-5">
         <div className="w-screen bg-white overflow-hidden">
           <span
             className="inline-block font-extrabold text-black px-1 py-3 text-6xl sm:text-8xl leading-normal whitespace-nowrap animate-marquee font-des"
@@ -171,7 +171,7 @@ const Action = ({ parallaxRef }) => {
           )}
         </p>
       </div>
-      <div className="flex flex-col flex-wrap sm:flex-row justify-center items-baseline gap-5 text-xl! sm:text-3xl leading-normal font-des">
+      <div className="flex flex-col flex-wrap sm:flex-row justify-center items-baseline gap-1 text-3xl! sm:text-3xl leading-normal font-des md:max-w-250">
         <a
           href="https://dev.arjc.me"
           className="text-purple-200! hover:tracking-widest py-1 underline decoration-wavy underline-offset-5 w-300 sm:w-auto px-11 m-auto sm:mb-10"

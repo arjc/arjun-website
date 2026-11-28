@@ -354,7 +354,7 @@ export default function Wall() {
   return (
     <>
     <div className="relative px-5 sm:px-20 pt-5 pb-30 bg-black box-border overflow-hidden">
-      <div className="mx-auto max-w-525 flex flex-col overflow-hidden">
+      <div className="mx-auto max-w-225 flex flex-col overflow-hidden">
         <h1 className="sm:mx-30 flex flex-col text-6xl sm:text-4xl items-center font-des font-bold mb-4">
           <div className="flex">
             <div

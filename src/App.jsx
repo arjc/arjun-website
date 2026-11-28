@@ -23,7 +23,7 @@ import { LanguageProvider, useLanguage } from "./context/LanguageContext";
 
 export const ename = "arjunliji", mname = "അർജസ";
 
-export const event6start = 13, event6end = 30;
+export const event6start = 19, event6end = 20;
 const novSnowStart = 25; 
 
 let dateObj = new Date();
@@ -34,7 +34,12 @@ export const isDate = ((month, start, end) => {
   return isCurrentMonth && isInDayRange ? true : false;
 });
 
-export const faceImg = isDate(11, event6start, event6end) ? gta6face : isDate(12, 1, 31) ? xmasface : regface; 
+// FACE CHANGER
+
+export const faceImg = 
+          isDate(11, event6start, event6end) ? gta6face : //IV 
+          isDate(11, 25, 30) || isDate(12, 1, 31) ? xmasface : //xmas face 
+          regface; // regular 
 
 function App() {
   const parallaxRef = useRef(null);
@@ -111,11 +116,11 @@ function AppContent({ parallaxRef }) {
   return (
     <>
       {/* DVD */}
-      {/* <Dvd className="h-screen w-screen z-1000" /> */}
-
-      
+      <Dvd className="h-screen w-screen z-1000" />
 
       <div ref={containerRef}>
+
+        // SNOW CHANGER
         {/* // November half */}
         {isDate(11, novSnowStart, 30) && <Snow />}
         {/* // December full  */}
@@ -165,12 +170,13 @@ function AppContent({ parallaxRef }) {
         </div>
 
         {/* CTX */}
-        <Parallax ref={parallaxRef} pages={window.innerWidth >= 768 ? 5.11 : 4.661} style={{ top: 0, left: 0 }} config={{ mass: 1, tension: 170, friction: 26 }}>
+        <Parallax ref={parallaxRef} pages={window.innerWidth >= 768 ? 5.11 : 4.661} style={{ top: 0, left: 0 }} config={{ mass: 1, tension: 150, friction: 30 }}>
 
+          {isDate(11, 1, 30) ? <Fireworks className="absolute" /> : <></>}
           {isDate(1, 1, 2) ? <Fireworks className="absolute" /> : <></>}
 
           <ParallaxLayer speed={5} offset={0} factor={1} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <Cube />
+            <Cube  />
           </ParallaxLayer>
 
           <ParallaxLayer speed={1} offset={0.9999} factor={6}>

@@ -1,11 +1,9 @@
 import "./Dvd.css";
 import { useState, useEffect } from "react";
-import faceImg from "../assets/images/face.webp";
+import { faceImg } from "../App";
 import { useLanguage } from "../context/LanguageContext";
 
 const colors = [36, 83, 107, 203, 264, 310, 352];
-
-let i = 1;
 
 const Dvd = () => {
   const { isMalayalam } = useLanguage();
@@ -24,15 +22,17 @@ const Dvd = () => {
       if (newX <= 0 || newX >= window.innerWidth - faceSize) {
         newVx = -velocity.vx;
         newX = Math.max(0, Math.min(window.innerWidth - faceSize, newX));
-        i >= colors.length ? (i = 1) : (i += 1 / 2);
-        setHue(colors[Math.floor(i)]);
+        setHue((currentHue) =>
+          colors[(colors.indexOf(currentHue) + 1) % colors.length]
+        );
       }
 
       if (newY <= 0 || newY >= window.innerHeight - faceSize) {
         newVy = -velocity.vy;
         newY = Math.max(0, Math.min(window.innerHeight - faceSize, newY));
-        i >= colors.length ? (i = 1) : (i += 1 / 2);
-        setHue(colors[Math.floor(i)]);
+        setHue((currentHue) =>
+          colors[(colors.indexOf(currentHue) + 1) % colors.length]
+        );
       }
 
       setVelocity({ vx: newVx, vy: newVy });
@@ -44,7 +44,7 @@ const Dvd = () => {
     let blurTimeout;
 
     const handleBlur = () => {
-      blurTimeout = setTimeout(() => setIsVisible(true), 10000);
+      blurTimeout = setTimeout(() => setIsVisible(true), 1000);
     };
     const handleMouseMove = () => {
       clearTimeout(blurTimeout);

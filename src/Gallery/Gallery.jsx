@@ -221,11 +221,11 @@ const Gallery = () => {
 
   return (
     <section className="flex min-h-screen w-screen text-center flex-col items-center justify-center bg-black px-5 py-20 text-white">
-      <div className="mb-12 w-full max-w-7xl">
-        <span className="font-des text-7xl! md:text-8xl text-center md:tracking-[1ch]">
+      <div className="mb-12 w-full md:text-8xl  max-w-7xl text-4xl!">
+        <span className="font-des text-center md:tracking-[1ch]">
           {isMalayalam ? "ചിത്രങ്ങൾ" : "GALLERY"}
         </span>
-        <span className="font-dev text-7xl!">~~&gt;</span>
+        <span className="font-dev">~~&gt;</span>
       </div>
 
       <div className="relative p-5">

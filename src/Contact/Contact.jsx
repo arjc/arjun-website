@@ -6,7 +6,7 @@ const Contact = () => {
   return (
     <div className="flex flex-col items-center justify-center w-screen min-h-screen bg-black text-white px-5 py-20">
       <div className="flex gap-5 flex-col sm:flex-row justify-evenly w-screen px-5 ">
-        <div className="text-[1.5em] mx-10">
+        <div className="text-[1.2em] sm:text-[1.5em] mx-10">
           <h1 className="font-des">
             {isMalayalam ? 'സന്വര്ക്കം' : 'SOCIAL LINKS'}
           </h1>

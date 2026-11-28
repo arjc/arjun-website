@@ -1,4 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useLanguage } from "../context/LanguageContext";
 import { ename, mname } from "../App";
 
@@ -20,14 +21,14 @@ const buildRings = (width, height, isMalayalam) => {
   const random = mulberry32(23);
   const ringLines = isMalayalam
     ? [
-        "എപ്പോഴും ചിന്തിച്ചുകൊണ്ടിരിക്കുന്ന ഒരാൾക്ക്, ചിന്തകളല്ലാതെ മറ്റൊന്നിനെക്കുറിച്ചും ചിന്തിക്കാനില്ല.",
-        "കോഡ്‌ബേസിൽ നിങ്ങളുടേതാക്കൂ",
-        "വ്യക്തമായ തീരുമാനങ്ങൾ, കുറച്ച് ബോയിലർപ്ലേറ്റ്",
+        "വീട്ടിൽ രുചികരമായ കബാബ് തയ്യാറാക്കാൻ, എല്ലില്ലാത്ത ചിക്കനോ ആട്ടിറച്ചിയോ ചെറിയ കഷ്ണങ്ങളാക്കി മുറിക്കുക. ഇവയെ കട്ടിയുള്ള തൈര്, ഇഞ്ചി-വെളുത്തുള്ളി പേസ്റ്റ്, നാരങ്ങാനീര്, എണ്ണ, കൂടാതെ ജീരകം, മല്ലിപ്പൊടി, ഗരം മസാല, മുളകുപൊടി, ഉപ്പ് തുടങ്ങിയ സുഗന്ധവ്യഞ്ജനങ്ങളുടെ മിശ്രിതത്തിൽ കുറഞ്ഞത് രണ്ട് മണിക്കൂറെങ്കിലും മാരിനേറ്റ് ചെയ്തു വെക്കുക; ഇത് ഇറച്ചി മൃദുവാകാൻ സഹായിക്കും.",
+"മാരിനേറ്റ് ചെയ്ത ഇറച്ചി കഷ്ണങ്ങൾ സ്കിവറുകളിൽ (കബാബ് കമ്പികളിൽ) കോർക്കുക. വേണമെങ്കിൽ ഉള്ളി കഷ്ണങ്ങളും കാപ്സിക്കവും ഇടയ്ക്കിടെ ചേർക്കാവുന്നതാണ്. ഇവ ഒരു ഹോട്ട് ഗ്രില്ലിലോ, സ്റ്റൗവിനു മുകളിൽ വെക്കാവുന്ന ഗ്രിൽ പാനിലോ, അല്ലെങ്കിൽ 220°C (425°F) ചൂടിൽ പ്രീഹീറ്റ് ചെയ്ത ഓവനിലോ വെച്ച് 15 മുതൽ 20 മിനിറ്റ് വരെ വേവിക്കുക. ഇടയ്ക്കിടെ മറിച്ചിട്ടു കൊടുക്കുകയും, അരികുകൾ അല്പം മൊരിയുന്നതുവരെയും ഇറച്ചി നന്നായി വേവുന്നതുവരെയും എണ്ണയോ വെണ്ണയോ പുരട്ടിക്കൊടുക്കുകയും ചെയ്യുക.",
+"തയ്യാറായ ചൂടുള്ള കബാബുകൾ, പുതിന ചട്ണി, സവാള കഷ്ണങ്ങൾ, അല്പം നാരങ്ങാനീര് എന്നിവയ്‌ക്കൊപ്പം ഉടൻ തന്നെ വിളമ്പുക."
       ]
     : [
-        " We're no strangers to love", " You know the rules and so do I",
-        "I just wanna tell you how I'm feeling", "Gotta make you understand",
-        "Never gonna give you up Never gonna let you down Never gonna run around And desert you Never gonna make you cry Never gonna say goodbye Never gonna tell a lie And hurt you",
+        "To make a delicious kebab at home, start by marinating bite-sized cubes of boneless chicken or lamb in a mixture of thick yogurt, ginger-garlic paste, lemon juice, oil, and aromatic spices like cumin, coriander, garam masala, chili powder, and salt for at least two hours to tenderize the meat.",
+        "Once marinated, thread the meat onto skewers—alternating with chunks of onion and bell pepper if desired—and cook them on a hot grill, over a stovetop grill pan, or in a preheated oven at 220°C (425°F) for 15 to 20 minutes, turning occasionally and brushing with oil or butter until the edges are lightly charred and the meat is cooked through",
+        "Serve the hot kebabs immediately with fresh mint chutney, sliced onions, and a squeeze of lemon"
       ];
   const outerRadius = Math.max(Math.min(width / 2 - 16, height - 16), 100);
   const fontSize = Math.min(20, Math.max(12, width * 0.018));
@@ -39,7 +40,10 @@ const buildRings = (width, height, isMalayalam) => {
     const unit = `${line}   ·   ${other}   ·   ${line}   ·   `;
     const repeats = Math.min(
       6,
-      Math.max(2, Math.ceil((2 * Math.PI * radius) / (unit.length * fontSize * 0.65))),
+      Math.max(
+        2,
+        Math.ceil((2 * Math.PI * radius) / (unit.length * fontSize * 0.65)),
+      ),
     );
     const size = Math.ceil(2 * (radius + STROKE / 2 + 2));
 
@@ -60,6 +64,7 @@ const Footer = ({ animated = true }) => {
   const currentYear = new Date().getFullYear();
   const isAdblockActive = window.isAdblockActive;
   const footerRef = useRef(null);
+  const anchorRef = useRef(null);
   const [width, setWidth] = useState(0);
   const [isVisible, setIsVisible] = useState(false);
   const [hasSeen, setHasSeen] = useState(false);
@@ -74,7 +79,7 @@ const Footer = ({ animated = true }) => {
   );
   const displayName = isMalayalam ? mname : ename;
 
-  // Rings exist in the DOM only while the footer is actually on screen.
+  // Keep the footer animation inactive until its section is near the viewport.
   const live = isVisible && isTabActive && rings.length > 0;
   const saveData =
     typeof navigator !== "undefined" && navigator.connection?.saveData === true;
@@ -82,7 +87,8 @@ const Footer = ({ animated = true }) => {
 
   useEffect(() => {
     const footer = footerRef.current;
-    if (!footer) return undefined;
+    const anchor = anchorRef.current;
+    if (!footer || !anchor) return undefined;
 
     let frame = 0;
     const measure = () => {
@@ -104,9 +110,9 @@ const Footer = ({ animated = true }) => {
         setIsVisible(visible);
         if (visible) setHasSeen(true);
       },
-      { rootMargin: "32px" },
+      { rootMargin: "160px 0px" },
     );
-    intersectionObserver.observe(footer);
+    intersectionObserver.observe(anchor);
 
     const onVisibility = () => setIsTabActive(!document.hidden);
     document.addEventListener("visibilitychange", onVisibility);
@@ -120,12 +126,23 @@ const Footer = ({ animated = true }) => {
   }, []);
 
   return (
-    <footer
-      ref={footerRef}
-      aria-label="Site footer"
-      className="relative w-full overflow-hidden bg-black text-[#e8e6e1]"
-      style={{ height, contain: "layout paint" }}
-    >
+    <>
+      <div ref={anchorRef} aria-hidden="true" className="h-px w-px" />
+      {createPortal(
+        <footer
+          ref={footerRef}
+          aria-label="Site footer"
+          aria-hidden={!isVisible}
+          className={`relative w-full pointer-events-none scroll-none overflow-hidden bg-black text-[#e8e6e1] transition-opacity duration-700 ease-out motion-reduce:transition-none ${
+            isVisible ? "opacity-100" : "opacity-0"
+          }`}
+          style={{
+            height,
+            contain: "layout paint",
+            visibility: isVisible ? "visible" : "hidden",
+            pointerEvents: isVisible ? "auto" : "none",
+          }}
+        >
       <style>{`
         @keyframes ${id}-spin { to { transform: rotate(360deg); } }
         .${id}-ring {
@@ -148,7 +165,7 @@ const Footer = ({ animated = true }) => {
       `}</style>
 
       <div
-        className="pointer-events-none absolute inset-0 z-20 h-full w-full"
+        className="pointer-events-none absolute inset-0 z-20 h-full w-full "
         aria-label={displayName}
         role="img"
       >
@@ -230,12 +247,18 @@ const Footer = ({ animated = true }) => {
       )}
 
       <div className="absolute inset-x-0 bottom-2 z-10 flex items-end justify-between px-1 text-[10px] leading-tight text-[#d6d3cc] sm:bottom-3 sm:px-2 sm:text-xs">
-        <nav className="flex flex-wrap gap-x-2 gap-y-1 font-1" aria-label="Footer links">
-          <a className={`${id}-link text-sm sm:text-base`} href="https://arjunliji.free.nf">
-            {isMalayalam ? "പുരാപതിപ്പ്" : "Legacy"}
+        <nav
+          className="flex flex-wrap gap-x-2 gap-y-1 font-1"
+          aria-label="Footer links"
+        >
+          <a
+            className={`${id}-link text-sm sm:text-base`}
+            href="https://arjunliji.free.nf"
+          >
+            {isMalayalam ? "പുരാപതിപ്പ് -" : "Legacy"}
           </a>
           <a className={`${id}-link text-sm sm:text-base`} href="/legal">
-            {isMalayalam ? "നിയമപരം" : "Legal"}
+            {isMalayalam ? "നിയമപരം -" : "Legal"}
           </a>
           <a className={`${id}-link text-sm sm:text-base`} href="/privacy">
             {isMalayalam ? "സ്വകാര്യം" : "Privacy"}
@@ -243,28 +266,33 @@ const Footer = ({ animated = true }) => {
         </nav>
         <div className="flex flex-col items-end gap-1 text-right">
           <div className="inline-flex flex-wrap items-center justify-end gap-1 text-[8px] sm:text-[10px]">
-          {isAdblockActive ? (
-            <span className="opacity-60">Disable Ad block</span>
-          ) : (
-            <>
-              {isMalayalam ? "നിങ്ങൾ" : "U r part of"}
-              {hasSeen && (
-                <img
-                  src="https://hitwebcounter.com/counter/counter.php?page=21466989&style=0024&nbdigits=8&type=ip&initCount=0"
-                  alt="Visitor count"
-                  decoding="async"
-                />
-              )}
-              {isMalayalam ? "സന്ദർശകരുടെ ഭാഗമാണ്" : "visitors"}
-            </>
-          )}
+            {isAdblockActive ? (
+              <span className="opacity-60">Disable Ad block</span>
+            ) : (
+              <>
+                {isMalayalam ? "നിങ്ങൾ" : "U r part of"}
+                {hasSeen && (
+                  <img
+                    src="https://hitwebcounter.com/counter/counter.php?page=21466989&style=0024&nbdigits=8&type=ip&initCount=0"
+                    alt="Visitor count"
+                    decoding="async"
+                  />
+                )}
+                {isMalayalam ? "സന്ദർശകരുടെ ഭാഗമാണ്" : "visitors"}
+              </>
+            )}
           </div>
           <div className="text-[8px] opacity-60 sm:text-[10px]">
-            {isMalayalam ? `© 2023-${currentYear} അർജുൻ എം ലിജി` : `© 2023-${currentYear} Arjun M Liji`}
+            {isMalayalam
+              ? `© 2023-${currentYear} അർജുൻ എം ലിജി`
+              : `© 2023-${currentYear} Arjun M Liji`}
           </div>
         </div>
       </div>
-    </footer>
+        </footer>,
+        document.body,
+      )}
+    </>
   );
 };
 
