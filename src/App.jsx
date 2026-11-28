@@ -21,7 +21,7 @@ import Footer from "./Footer/Footer.jsx";
 import NotFound from "./Pages/NotFound.jsx";
 import { LanguageProvider, useLanguage } from "./context/LanguageContext";
 
-export const ename = "arjunliji", mname = "അർജസ";
+export const ename = "arjunliji", mname = "അർജുൻ";
 
 export const event6start = 19, event6end = 20;
 const novSnowStart = 25; 
