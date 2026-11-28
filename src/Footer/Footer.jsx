@@ -21,14 +21,13 @@ const buildRings = (width, height, isMalayalam) => {
   const random = mulberry32(23);
   const ringLines = isMalayalam
     ? [
-        "വീട്ടിൽ രുചികരമായ കബാബ് തയ്യാറാക്കാൻ, എല്ലില്ലാത്ത ചിക്കനോ ആട്ടിറച്ചിയോ ചെറിയ കഷ്ണങ്ങളാക്കി മുറിക്കുക. ഇവയെ കട്ടിയുള്ള തൈര്, ഇഞ്ചി-വെളുത്തുള്ളി പേസ്റ്റ്, നാരങ്ങാനീര്, എണ്ണ, കൂടാതെ ജീരകം, മല്ലിപ്പൊടി, ഗരം മസാല, മുളകുപൊടി, ഉപ്പ് തുടങ്ങിയ സുഗന്ധവ്യഞ്ജനങ്ങളുടെ മിശ്രിതത്തിൽ കുറഞ്ഞത് രണ്ട് മണിക്കൂറെങ്കിലും മാരിനേറ്റ് ചെയ്തു വെക്കുക; ഇത് ഇറച്ചി മൃദുവാകാൻ സഹായിക്കും.",
-"മാരിനേറ്റ് ചെയ്ത ഇറച്ചി കഷ്ണങ്ങൾ സ്കിവറുകളിൽ (കബാബ് കമ്പികളിൽ) കോർക്കുക. വേണമെങ്കിൽ ഉള്ളി കഷ്ണങ്ങളും കാപ്സിക്കവും ഇടയ്ക്കിടെ ചേർക്കാവുന്നതാണ്. ഇവ ഒരു ഹോട്ട് ഗ്രില്ലിലോ, സ്റ്റൗവിനു മുകളിൽ വെക്കാവുന്ന ഗ്രിൽ പാനിലോ, അല്ലെങ്കിൽ 220°C (425°F) ചൂടിൽ പ്രീഹീറ്റ് ചെയ്ത ഓവനിലോ വെച്ച് 15 മുതൽ 20 മിനിറ്റ് വരെ വേവിക്കുക. ഇടയ്ക്കിടെ മറിച്ചിട്ടു കൊടുക്കുകയും, അരികുകൾ അല്പം മൊരിയുന്നതുവരെയും ഇറച്ചി നന്നായി വേവുന്നതുവരെയും എണ്ണയോ വെണ്ണയോ പുരട്ടിക്കൊടുക്കുകയും ചെയ്യുക.",
-"തയ്യാറായ ചൂടുള്ള കബാബുകൾ, പുതിന ചട്ണി, സവാള കഷ്ണങ്ങൾ, അല്പം നാരങ്ങാനീര് എന്നിവയ്‌ക്കൊപ്പം ഉടൻ തന്നെ വിളമ്പുക."
+        " വീട്ടിൽ രുചികരമായ കബാബ് തയ്യാറാക്കാൻ, എല്ലില്ലാത്ത ചിക്കനോ ആട്ടിറച്ചിയോ ചെറിയ കഷ്ണങ്ങളാക്കി മുറിക്കുക. ഇവയെ കട്ടിയുള്ള തൈര്, ഇഞ്ചി-വെളുത്തുള്ളി പേസ്റ്റ്, നാരങ്ങാനീര്, എണ്ണ, കൂടാതെ ജീരകം, മല്ലിപ്പൊടി, ഗരം മസാല, മുളകുപൊടി, ഉപ്പ് തുടങ്ങിയ സുഗന്ധവ്യഞ്ജനങ്ങളുടെ മിശ്രിതത്തിൽ കുറഞ്ഞത് രണ്ട് മണിക്കൂറെങ്കിലും മാരിനേറ്റ് ചെയ്തു വെക്കുക; ഇത് ഇറച്ചി മൃദുവാകാൻ സഹായിക്കും.",
+        " തയ്യാറായ ചൂടുള്ള കബാബുകൾ, പുതിന ചട്ണി, സവാള കഷ്ണങ്ങൾ, അല്പം നാരങ്ങാനീര് എന്നിവയ്‌ക്കൊപ്പം ഉടൻ തന്നെ വിളമ്പുക.",
       ]
     : [
-        "To make a delicious kebab at home, start by marinating bite-sized cubes of boneless chicken or lamb in a mixture of thick yogurt, ginger-garlic paste, lemon juice, oil, and aromatic spices like cumin, coriander, garam masala, chili powder, and salt for at least two hours to tenderize the meat.",
-        "Once marinated, thread the meat onto skewers—alternating with chunks of onion and bell pepper if desired—and cook them on a hot grill, over a stovetop grill pan, or in a preheated oven at 220°C (425°F) for 15 to 20 minutes, turning occasionally and brushing with oil or butter until the edges are lightly charred and the meat is cooked through",
-        "Serve the hot kebabs immediately with fresh mint chutney, sliced onions, and a squeeze of lemon"
+        " To make a delicious kebab at home, start by marinating bite-sized cubes of boneless chicken or lamb in a mixture of thick yogurt, ginger-garlic paste, lemon juice, oil, and aromatic spices like cumin, coriander, garam masala, chili powder, and salt for at least two hours to tenderize the meat.",
+        " Once marinated, thread the meat onto skewers—alternating with chunks of onion and bell pepper if desired—and cook them on a hot grill, over a stovetop grill pan, or in a preheated oven at 220°C (425°F) for 15 to 20 minutes, turning occasionally and brushing with oil or butter until the edges are lightly charred and the meat is cooked through",
+        " Serve the hot kebabs immediately with fresh mint chutney, sliced onions, and a squeeze of lemon",
       ];
   const outerRadius = Math.max(Math.min(width / 2 - 16, height - 16), 100);
   const fontSize = Math.min(20, Math.max(12, width * 0.018));
@@ -143,7 +142,7 @@ const Footer = ({ animated = true }) => {
             pointerEvents: isVisible ? "auto" : "none",
           }}
         >
-      <style>{`
+          <style>{`
         @keyframes ${id}-spin { to { transform: rotate(360deg); } }
         .${id}-ring {
           position: absolute;
@@ -164,131 +163,131 @@ const Footer = ({ animated = true }) => {
         .${id}-link:hover, .${id}-link:focus-visible { color: #fff; text-decoration: underline; }
       `}</style>
 
-      <div
-        className="pointer-events-none absolute inset-0 z-20 h-full w-full "
-        aria-label={displayName}
-        role="img"
-      >
-        <svg
-          className="h-full w-full overflow-visible"
-          viewBox="0 0 1000 520"
-          preserveAspectRatio="xMidYMid meet"
-          aria-hidden="true"
-        >
-          <text
-            x="500"
-            y="315"
-            textAnchor="middle"
-            textLength="920"
-            lengthAdjust="spacingAndGlyphs"
-            fill="transparent"
-            stroke="#807d78"
-            strokeWidth="1.8"
-            paintOrder="stroke"
-            fontFamily="JetBrains Mono, Manjari, monospace"
-            fontSize="175"
-            fontWeight="700"
+          <div
+            className="pointer-events-none absolute inset-0 z-20 h-full w-full "
+            aria-label={displayName}
+            role="img"
           >
-            {displayName}
-          </text>
-        </svg>
-      </div>
-
-      {live && (
-        <div className="absolute inset-0" aria-hidden="true">
-          {rings.map((ring, index) => {
-            const c = ring.size / 2;
-            const pathId = `${id}-path-${index}`;
-            return (
-              <div
-                key={index}
-                className={`${id}-ring`}
-                data-animate={shouldAnimate}
-                style={{
-                  width: ring.size,
-                  height: ring.size,
-                  marginLeft: -c,
-                  bottom: -c,
-                  "--dur": `${ring.duration}s`,
-                  "--delay": `${-ring.phase * ring.duration}s`,
-                  "--dir": ring.reverse ? "reverse" : "normal",
-                }}
+            <svg
+              className="h-full w-full overflow-visible"
+              viewBox="0 0 1000 520"
+              preserveAspectRatio="xMidYMid meet"
+              aria-hidden="true"
+            >
+              <text
+                x="500"
+                y="315"
+                textAnchor="middle"
+                textLength="920"
+                lengthAdjust="spacingAndGlyphs"
+                fill="transparent"
+                stroke="#807d78"
+                strokeWidth="1.8"
+                paintOrder="stroke"
+                fontFamily="JetBrains Mono, Manjari, monospace"
+                fontSize="175"
+                fontWeight="700"
               >
-                <svg
-                  width={ring.size}
-                  height={ring.size}
-                  viewBox={`0 0 ${ring.size} ${ring.size}`}
-                  shapeRendering="optimizeSpeed"
-                >
-                  <path
-                    id={pathId}
-                    d={`M ${c} ${c - ring.radius} a ${ring.radius} ${ring.radius} 0 1 1 0 ${ring.radius * 2} a ${ring.radius} ${ring.radius} 0 1 1 0 -${ring.radius * 2}`}
-                    fill="none"
-                    stroke="#fff0"
-                    strokeWidth={STROKE}
-                  />
-                  <text
-                    fontSize={ring.fontSize}
-                    fontFamily="ui-sans-serif, system-ui, sans-serif"
-                    fontWeight="700"
-                    letterSpacing="0.05em"
-                    dominantBaseline="central"
-                    fill="#6b6962"
-                  >
-                    <textPath href={`#${pathId}`} startOffset="0%">
-                      {ring.text}
-                    </textPath>
-                  </text>
-                </svg>
-              </div>
-            );
-          })}
-        </div>
-      )}
+                {displayName}
+              </text>
+            </svg>
+          </div>
 
-      <div className="absolute inset-x-0 bottom-2 z-10 flex items-end justify-between px-1 text-[10px] leading-tight text-[#d6d3cc] sm:bottom-3 sm:px-2 sm:text-xs">
-        <nav
-          className="flex flex-wrap gap-x-2 gap-y-1 font-1"
-          aria-label="Footer links"
-        >
-          <a
-            className={`${id}-link text-sm sm:text-base`}
-            href="https://arjunliji.free.nf"
-          >
-            {isMalayalam ? "പുരാപതിപ്പ് -" : "Legacy"}
-          </a>
-          <a className={`${id}-link text-sm sm:text-base`} href="/legal">
-            {isMalayalam ? "നിയമപരം -" : "Legal"}
-          </a>
-          <a className={`${id}-link text-sm sm:text-base`} href="/privacy">
-            {isMalayalam ? "സ്വകാര്യം" : "Privacy"}
-          </a>
-        </nav>
-        <div className="flex flex-col items-end gap-1 text-right">
-          <div className="inline-flex flex-wrap items-center justify-end gap-1 text-[8px] sm:text-[10px]">
-            {isAdblockActive ? (
-              <span className="opacity-60">Disable Ad block</span>
-            ) : (
-              <>
-                {isMalayalam ? "നിങ്ങൾ" : "U r part of"}
-                {hasSeen && (
-                  <img
-                    src="https://hitwebcounter.com/counter/counter.php?page=21466989&style=0024&nbdigits=8&type=ip&initCount=0"
-                    alt="Visitor count"
-                    decoding="async"
-                  />
+          {live && (
+            <div className="absolute inset-0" aria-hidden="true">
+              {rings.map((ring, index) => {
+                const c = ring.size / 2;
+                const pathId = `${id}-path-${index}`;
+                return (
+                  <div
+                    key={index}
+                    className={`${id}-ring`}
+                    data-animate={shouldAnimate}
+                    style={{
+                      width: ring.size,
+                      height: ring.size,
+                      marginLeft: -c,
+                      bottom: -c,
+                      "--dur": `${ring.duration}s`,
+                      "--delay": `${-ring.phase * ring.duration}s`,
+                      "--dir": ring.reverse ? "reverse" : "normal",
+                    }}
+                  >
+                    <svg
+                      width={ring.size}
+                      height={ring.size}
+                      viewBox={`0 0 ${ring.size} ${ring.size}`}
+                      shapeRendering="optimizeSpeed"
+                    >
+                      <path
+                        id={pathId}
+                        d={`M ${c} ${c - ring.radius} a ${ring.radius} ${ring.radius} 0 1 1 0 ${ring.radius * 2} a ${ring.radius} ${ring.radius} 0 1 1 0 -${ring.radius * 2}`}
+                        fill="none"
+                        stroke="#fff0"
+                        strokeWidth={STROKE}
+                      />
+                      <text
+                        fontSize={ring.fontSize}
+                        fontFamily="ui-sans-serif, system-ui, sans-serif"
+                        fontWeight="700"
+                        letterSpacing="0.05em"
+                        dominantBaseline="central"
+                        fill="#6b6962"
+                      >
+                        <textPath href={`#${pathId}`} startOffset="0%">
+                          {ring.text}
+                        </textPath>
+                      </text>
+                    </svg>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+          <div className="absolute inset-x-0 bottom-2 z-10 flex items-end justify-between px-1 text-[10px] leading-tight text-[#d6d3cc] sm:bottom-3 sm:px-2 sm:text-xs">
+            <nav
+              className="flex flex-wrap gap-x-2 gap-y-1 font-1"
+              aria-label="Footer links"
+            >
+              <a
+                className={`${id}-link text-sm sm:text-base`}
+                href="https://arjunliji.free.nf"
+              >
+                {isMalayalam ? "പുരാപതിപ്പ് -" : "Legacy"}
+              </a>
+              <a className={`${id}-link text-sm sm:text-base`} href="/legal">
+                {isMalayalam ? "നിയമപരം -" : "Legal"}
+              </a>
+              <a className={`${id}-link text-sm sm:text-base`} href="/privacy">
+                {isMalayalam ? "സ്വകാര്യം" : "Privacy"}
+              </a>
+            </nav>
+            <div className="flex flex-col items-end gap-1 text-right">
+              <div className="inline-flex flex-wrap items-center justify-end gap-1 text-[8px] sm:text-[10px]">
+                {isAdblockActive ? (
+                  <span className="opacity-60">Disable Ad block</span>
+                ) : (
+                  <>
+                    {isMalayalam ? "നിങ്ങൾ" : "U r part of"}
+                    {hasSeen && (
+                      <img
+                        src="https://hitwebcounter.com/counter/counter.php?page=21466989&style=0024&nbdigits=8&type=ip&initCount=0"
+                        alt="Visitor count"
+                        decoding="async"
+                      />
+                    )}
+                    {isMalayalam ? "സന്ദർശകരുടെ ഭാഗമാണ്" : "visitors"}
+                  </>
                 )}
-                {isMalayalam ? "സന്ദർശകരുടെ ഭാഗമാണ്" : "visitors"}
-              </>
-            )}
+              </div>
+              <div className="text-[8px] opacity-60 sm:text-[10px]">
+                {isMalayalam
+                  ? `© 2023-${currentYear} അർജുൻ എം ലിജി`
+                  : `© 2023-${currentYear} Arjun M Liji`}
+              </div>
+            </div>
           </div>
-          <div className="text-[8px] opacity-60 sm:text-[10px]">
-            {isMalayalam
-              ? `© 2023-${currentYear} അർജുൻ എം ലിജി`
-              : `© 2023-${currentYear} Arjun M Liji`}
-          </div>
-        </div>
-      </div>
         </footer>,
         document.body,
       )}

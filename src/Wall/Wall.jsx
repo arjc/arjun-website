@@ -358,7 +358,7 @@ export default function Wall() {
         <h1 className="sm:mx-30 flex flex-col text-6xl sm:text-4xl items-center font-des font-bold mb-4">
           <div className="flex">
             <div
-              className={`${isMalayalam ? "tracking-[0.2ch]" : "tracking-[0.5ch]"} sm:tracking-[1ch] md:tracking-[2ch] lg:tracking-[3ch] xl:tracking-[4ch]`}
+              className={`${isMalayalam ? "tracking-[0.2ch]" : "tracking-[0.5ch]"} sm:tracking-[1ch] md:tracking-[1ch] lg:tracking-[2ch] xl:tracking-[3ch]`}
             >
               {isMalayalam ? "അഭിപ്രായം പറയൂ" : "GUEST BOOK"}
             </div>

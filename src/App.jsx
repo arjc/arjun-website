@@ -170,10 +170,10 @@ function AppContent({ parallaxRef }) {
         </div>
 
         {/* CTX */}
-        <Parallax ref={parallaxRef} pages={window.innerWidth >= 768 ? 5.11 : 4.661} style={{ top: 0, left: 0 }} config={{ mass: 1, tension: 150, friction: 30 }}>
+        <Parallax ref={parallaxRef} pages={window.innerWidth >= 768 ? 5 : 4} style={{ top: 0, left: 0 }} config={{ mass: 1, tension: 150, friction: 30 }}>
 
-          {isDate(11, 1, 30) ? <Fireworks className="absolute" /> : <></>}
-          {isDate(1, 1, 2) ? <Fireworks className="absolute" /> : <></>}
+          {/* // Fireworks Changer */}
+          {isDate(10, 25, 31) || isDate(11, 1, 11) || isDate(1, 1, 2) ? <Fireworks className="absolute" /> : <></>}
 
           <ParallaxLayer speed={5} offset={0} factor={1} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <Cube  />
@@ -188,7 +188,7 @@ function AppContent({ parallaxRef }) {
             {/* <WorksWheel works={["cheeta",]} parallaxRef={parallaxRef} /> */}
           </ParallaxLayer>
           
-          <ParallaxLayer speed={1} offset={window.innerWidth >= 768 ? 4.5 : 3.99999999999999978} factor={0.5}>
+          <ParallaxLayer speed={1} offset={window.innerWidth >= 768 ? 4.5 : 3.5} factor={0.5}>
             <Footer />
           </ParallaxLayer>
         </Parallax>
