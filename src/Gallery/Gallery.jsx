@@ -211,7 +211,7 @@ const Gallery = () => {
 
   if (isLoading || error || images.length === 0) {
     return (
-      <section className="flex min-h-screen w-screen items-center justify-center bg-black px-5 text-center text-white">
+      <section className="flex w-screen items-center justify-center bg-black px-5 text-center text-white">
         <p className="font-dev text-sm text-white/70">
           {isLoading ? "Loading gallery..." : error}
         </p>
@@ -220,7 +220,7 @@ const Gallery = () => {
   }
 
   return (
-    <section className="flex min-h-screen w-screen text-center flex-col items-center justify-center bg-black px-5 py-20 text-white">
+    <section className="flex  w-screen text-center flex-col items-center justify-center bg-black px-5 py-20 text-white">
       <div className="mb-12 w-full sm:text-6xl! max-w-7xl text-4xl!">
         <span className="font-des text-center md:tracking-[1ch]">
           {isMalayalam ? "ചിത്രങ്ങൾ" : "GALLERY"}
