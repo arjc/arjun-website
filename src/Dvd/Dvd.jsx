@@ -96,7 +96,7 @@ const Dvd = () => {
       <div className="text-white text-center mt-4">
         {isMalayalam
           ? "[സ്ക്രീൻസേവർ] "
-          : "[Screensaver] interact to dismiss"}
+          : "interact to dismiss"}
       </div>
     </div>
   );
