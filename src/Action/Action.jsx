@@ -164,7 +164,7 @@ const Action = ({ parallaxRef }) => {
             <>
               <span>
                 My name is {name}. I am a {new Date().getFullYear() - 2007}{" "}
-                year old Computer Science Graduate from {place}. I am {current}.
+                year old Computer Science Engineering Undergrad from {place}. I am {current}.
               </span>{" "}
               <span>Thank you for visiting my website.</span>
             </>
